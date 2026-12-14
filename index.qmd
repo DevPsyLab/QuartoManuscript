@@ -116,6 +116,8 @@ citation:
 
 ## Conclusion
 
+\pagebreak
+
 # References
 
 <!-- References will auto-populate in the refs div below -->
@@ -123,6 +125,10 @@ citation:
 ::: {#refs}
 :::
 
+\pagebreak
+
 # This Section Is an Appendix {#apx-a}
+
+\pagebreak
 
 # Another Appendix {#apx-b}
