@@ -79,10 +79,10 @@ Sciences</institution>
 <corresp id="cor-1">isaac-t-petersen@uiowa.edu</corresp>
 </author-notes>
 
-<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-12-15">
+<pub-date date-type="pub" publication-format="electronic" iso-8601-date="2026-12-18">
 <year>2026</year>
 <month>12</month>
-<day>15</day>
+<day>18</day>
 </pub-date>
 
 
@@ -160,14 +160,659 @@ INSERT ABSTRACT HERE.
 <back>
 </back>
 
-<!-- (F2ED4C6E)[nb-1]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/correlations.qmd -->
-<!-- (F2ED4C6E)[nb-2]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/analyses.qmd -->
-<!-- (F2ED4C6E)[nb-3]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/describeSample.qmd -->
-<!-- (F2ED4C6E)[nb-4]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/missingness.qmd -->
-<!-- (F2ED4C6E)[nb-5]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/supplement.qmd -->
-<!-- (F2ED4C6E)[nb-6]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/quartoNotebook.qmd -->
-<!-- (F2ED4C6E)[nb-7]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/screening.qmd -->
-<!-- (F2ED4C6E)[nb-8]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/descriptiveStatistics.qmd -->
-<!-- (F2ED4C6E)[nb-9]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/reliability.qmd -->
+<!-- (F2ED4C6E)[nb-1]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/reliability.qmd -->
+<!-- (F2ED4C6E)[nb-2]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/correlations.qmd -->
+<!-- (F2ED4C6E)[nb-3]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/screening.qmd -->
+<!-- (F2ED4C6E)[nb-4]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/quartoNotebook.qmd -->
+<!-- (F2ED4C6E)[nb-5]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/missingness.qmd -->
+<!-- (F2ED4C6E)[nb-6]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/describeSample.qmd -->
+<!-- (F2ED4C6E)[nb-7]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/analyses.qmd -->
+<!-- (F2ED4C6E)[nb-8]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/supplement.qmd -->
+<!-- (F2ED4C6E)[nb-9]:/home/runner/work/QuartoManuscript/QuartoManuscript/notebooks/descriptiveStatistics.qmd -->
+<sub-article article-type="notebook" id="nb-30-nb-10">
+<front-stub>
+<title-group>
+<article-title>Prepare Data</article-title>
+</title-group>
+<contrib-group>
+<contrib contrib-type="author">
+<name>
+<surname>Here</surname>
+<given-names>Insert Author’s Name</given-names>
+</name>
+<string-name>Insert Author’s Name Here</string-name>
+
+</contrib>
+</contrib-group>
+</front-stub>
+
+<body>
+<sec specific-use="notebook-content">
+<code language="r script">knitr::opts_chunk$set(
+  echo = TRUE # print code
+)</code>
+</sec>
+<sec id="intro-nb-10">
+  <title>Intro</title>
+  <p>This is a starter file for your “Prepare Data” script. This script
+  should update the data file(s) by re-exporting, merging, re-running
+  calculations, etc. This script should be separate from the
+  “Computational Notebook” file that is used for running analyses on the
+  data. Every time you run the “Computational Notebook” file with the
+  exact same data, you should get the exact same findings (i.e.,
+  reproducibility). Thus, we keep the “Prepare Data script” separate
+  from the “Computational Notebook” file so that you update the data
+  only when you intend to.</p>
+  <p>This document is an
+  <ext-link ext-link-type="uri" xlink:href="http://rmarkdown.rstudio.com">R
+  Markdown</ext-link> Notebook, which is an example of a computational
+  notebook. Best practices for using Markdown are in the Lab Wiki here:
+  https://devpsylab.github.io/DataAnalysis/markdown.html#bestPractices.
+  Steps for working with computational notebooks are located in the Lab
+  Wiki here:
+  https://devpsylab.github.io/DataAnalysis/markdown.html#computationalNotebook</p>
+</sec>
+<sec id="preamble-nb-10">
+  <title>Preamble</title>
+  <sec id="install-libraries-nb-10">
+    <title>Install Libraries</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">#install.packages(&quot;remotes&quot;)
+#remotes::install_github(&quot;DevPsyLab/petersenlab&quot;)
+#remotes::install_github(&quot;paulhendricks/anonymizer&quot;)</code>
+    </sec>
+  </sec>
+  <sec id="load-libraries-nb-10">
+    <title>Load Libraries</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">library(&quot;petersenlab&quot;) #located here: https://github.com/DevPsyLab/petersenlab
+
+load_or_install(c(&quot;tidyverse&quot;,&quot;anonymizer&quot;))</code>
+    <preformat>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.3.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors
+Installing package into '/home/runner/work/_temp/Library'
+(as 'lib' is unspecified)</preformat>
+    <preformat>Warning: package 'anonymizer' is not available for this version of R
+
+A version of this package for your version of R might be available elsewhere,
+see the ideas at
+https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages</preformat>
+    <preformat>Error in `library()`:
+! there is no package called 'anonymizer'</preformat>
+    </sec>
+  </sec>
+  <sec id="set-lab-drive-path-nb-10">
+    <title>Set Lab Drive Path</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">petersenLabPath &lt;- setLabPath()</code>
+    </sec>
+  </sec>
+</sec>
+<sec id="update-data-nb-10">
+  <title>Update Data</title>
+  <sec id="re-export-data-nb-10">
+    <title>Re-export Data</title>
+  </sec>
+  <sec id="import-data-nb-10">
+    <title>Import Data</title>
+  </sec>
+  <sec id="pre-merging-preparation-nb-10">
+    <title>Pre-Merging Preparation</title>
+    <sec id="calculations-nb-10">
+      <title>Calculations</title>
+    </sec>
+    <sec id="drop-variables-nb-10">
+      <title>Drop Variables</title>
+    </sec>
+    <sec id="subset-data-nb-10">
+      <title>Subset Data</title>
+    </sec>
+  </sec>
+  <sec id="merge-data-nb-10">
+    <title>Merge Data</title>
+  </sec>
+  <sec id="prepare-data-nb-10">
+    <title>Prepare Data</title>
+    <sec id="calculations-1-nb-10">
+      <title>Calculations</title>
+      <sec id="fill-in-missing-values-for-ses-and-demographic-variables-from-other-time-points-nb-10">
+        <title>Fill in missing values for SES and demographic variables
+        from other time points</title>
+      </sec>
+    </sec>
+    <sec id="create-factors-nb-10">
+      <title>Create Factors</title>
+    </sec>
+  </sec>
+  <sec id="subset-to-consented-participants-nb-10">
+    <title>Subset to consented participants</title>
+  </sec>
+  <sec id="create-mplus-data-nb-10">
+    <title>Create Mplus Data</title>
+    <sec id="specify-variables-nb-10">
+      <title>Specify Variables</title>
+    </sec>
+  </sec>
+  <sec id="save-data-nb-10">
+    <title>Save Data</title>
+  </sec>
+  <sec id="osf-data-nb-10">
+    <title>OSF Data</title>
+    <sec id="specify-variables-to-keep-nb-10">
+      <title>Specify Variables to Keep</title>
+    </sec>
+    <sec id="subset-variables-nb-10">
+      <title>Subset Variables</title>
+    </sec>
+    <sec id="generate-random-anonymized-id-nb-10">
+      <title>Generate Random Anonymized ID</title>
+      <p>Generate anonymized ID so that participants cannot be stitched
+      together across papers.</p>
+    </sec>
+    <sec id="create-factors-1-nb-10">
+      <title>Create Factors</title>
+    </sec>
+    <sec id="re-sort-data-by-random-anonymized-id-nb-10">
+      <title>Re-sort Data by Random Anonymized ID</title>
+      <p>Mix up the order of participants in the data file so they are
+      not in the same order for every paper.</p>
+    </sec>
+    <sec id="save-data-1-nb-10">
+      <title>Save Data</title>
+    </sec>
+  </sec>
+</sec>
+<sec id="session-info-nb-10">
+  <title>Session Info</title>
+  <sec specific-use="notebook-content">
+  <code language="r script">sessionInfo()</code>
+  <preformat>R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] lubridate_1.9.5   forcats_1.0.1     stringr_1.6.0     dplyr_1.2.1      
+ [5] purrr_1.3.0       readr_2.2.0       tidyr_1.3.2       tibble_3.3.1     
+ [9] ggplot2_4.0.5     tidyverse_2.0.0   petersenlab_1.2.4
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1    psych_2.6.9         viridisLite_0.4.3  
+ [4] farver_2.1.2        S7_1.0.1            fastmap_1.2.0      
+ [7] digest_0.6.39       rpart_4.1.27        timechange_0.4.0   
+[10] lifecycle_1.0.5     cluster_2.1.8.3     magrittr_2.0.5     
+[13] compiler_4.6.2      rlang_1.3.0         Hmisc_5.3-2        
+[16] tools_4.6.2         yaml_2.3.12         data.table_1.18.6.1
+[19] knitr_1.52          htmlwidgets_1.6.4   mnormt_2.1.2       
+[22] plyr_1.8.9          RColorBrewer_1.1-3  foreign_0.8-92     
+[25] withr_3.0.3         nnet_7.3-21         grid_4.6.2         
+[28] stats4_4.6.2        lavaan_0.7-4        xtable_1.8-8       
+[31] colorspace_2.1-4    scales_1.4.0        MASS_7.3-66        
+[34] cli_3.6.6           mvtnorm_1.5-0       rmarkdown_2.32     
+[37] reformulas_0.4.4    generics_0.1.4      otel_0.3.0         
+[40] rstudioapi_0.19.0   reshape2_1.4.5      tzdb_0.5.0         
+[43] minqa_1.2.8         DBI_1.4.0           splines_4.6.2      
+[46] parallel_4.6.2      base64enc_0.1-6     mitools_2.7        
+[49] vctrs_0.7.4         boot_1.3-32         Matrix_1.7-6       
+[52] jsonlite_2.0.0      hms_1.1.4           Formula_1.2-6      
+[55] htmlTable_2.5.0     glue_1.8.1          nloptr_2.2.1       
+[58] stringi_1.8.9       gtable_0.3.6        quadprog_1.5-8     
+[61] lme4_2.1-0          pillar_1.11.1       htmltools_0.5.9    
+[64] R6_2.6.1            Rdpack_2.6.6        mix_1.0-13         
+[67] evaluate_1.0.5      pbivnorm_0.6.0      lattice_0.23-1     
+[70] rbibutils_2.4.1     backports_1.5.1     Rcpp_1.1.2         
+[73] gridExtra_2.3.1     nlme_3.1-171        checkmate_2.3.4    
+[76] xfun_0.63           pkgconfig_2.0.3    </preformat>
+  </sec>
+  <sec id="rstudio-version-nb-10">
+    <title>Rstudio Version</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">rstudioapi::versionInfo()</code>
+    <preformat>Error:
+! RStudio not running</preformat>
+    </sec>
+  </sec>
+</sec>
+</body>
+
+
+
+<back>
+</back>
+
+
+</sub-article>
+<!-- (F2ED4C6E)[nb-11]:/home/runner/work/QuartoManuscript/QuartoManuscript/Analyses/quartoNotebook.qmd -->
+<sub-article article-type="notebook" id="nb-36-nb-12">
+<front-stub>
+<title-group>
+<article-title>Computational Notebook for R code</article-title>
+</title-group>
+<contrib-group>
+<contrib contrib-type="author">
+<name>
+<surname>Here</surname>
+<given-names>Insert Author’s Name</given-names>
+</name>
+<string-name>Insert Author’s Name Here</string-name>
+
+</contrib>
+</contrib-group>
+</front-stub>
+
+<body>
+<sec specific-use="notebook-content">
+<code language="r script">knitr::opts_chunk$set(
+  echo = TRUE, # print code
+  error = TRUE # do not interrupt in case of errors
+)
+
+# Use for higher quality figures on Windows devices
+trace(grDevices::png, quote({
+  if (missing(type) &amp;&amp; missing(antialias)) {
+    type &lt;- &quot;cairo-png&quot;
+    antialias &lt;- &quot;subpixel&quot;
+  }
+}), print = FALSE)</code>
+<preformat>Tracing function &quot;png&quot; in package &quot;grDevices&quot;</preformat>
+<preformat>[1] &quot;png&quot;</preformat>
+</sec>
+<sec id="intro-nb-12">
+  <title>Intro</title>
+  <p>This is a starter file for your “Computational Notebook” script.
+  This script be used to run analyses using the data file(s). This
+  script should be separate from the “Prepare Data” file that is used
+  for update the data file(s). Every time you run the “Computational
+  Notebook” file with the exact same data, you should get the exact same
+  findings (i.e., reproducibility). Thus, we keep the “Prepare Data
+  script” separate from the “Computational Notebook” file so that you
+  update the data only when you intend to.</p>
+  <p>This document is an
+  <ext-link ext-link-type="uri" xlink:href="http://rmarkdown.rstudio.com">R
+  Markdown</ext-link> Notebook, which is an example of a computational
+  notebook. Best practices for using Markdown are in the Lab Wiki here:
+  https://devpsylab.github.io/DataAnalysis/markdown.html#bestPractices.
+  Steps for working with computational notebooks are located in the Lab
+  Wiki here:
+  https://devpsylab.github.io/DataAnalysis/markdown.html#computationalNotebook</p>
+  <p>This document is an
+  <ext-link ext-link-type="uri" xlink:href="http://rmarkdown.rstudio.com">R
+  Markdown</ext-link> Notebook.
+  <ext-link ext-link-type="uri" xlink:href="http://rmarkdown.rstudio.com">R
+  Markdown</ext-link> enables you to weave together content and
+  executable code into a finished document. When you execute code within
+  the notebook, the results appear beneath the code. This allows you to
+  share your analyses and results with others so that they can see the
+  results in line with the code for reproducibility. Make sure to have
+  only one sentence per line. For more information on the value of
+  computational notebooks, see the article titled
+  “<ext-link ext-link-type="uri" xlink:href="https://www.theatlantic.com/science/archive/2018/04/the-scientific-paper-is-obsolete/556676/">The
+  Scientific Paper Is Obsolete</ext-link>”. For more information about
+  how to create R Notebooks, see here:</p>
+  <list list-type="bullet">
+    <list-item>
+      <p>https://garrettgman.github.io/rmarkdown/r_notebooks</p>
+    </list-item>
+    <list-item>
+      <p>https://bookdown.org/yihui/rmarkdown/notebook.html</p>
+    </list-item>
+  </list>
+</sec>
+<sec id="preamble-nb-12">
+  <title>Preamble</title>
+  <sec id="install-libraries-nb-12">
+    <title>Install Libraries</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">#install.packages(&quot;remotes&quot;)
+#remotes::install_github(&quot;DevPsyLab/petersenlab&quot;)</code>
+    </sec>
+  </sec>
+  <sec id="load-libraries-nb-12">
+    <title>Load Libraries</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">library(&quot;petersenlab&quot;) #located here: https://github.com/DevPsyLab/petersenlab
+
+load_or_install(c(&quot;tidyverse&quot;,&quot;showtext&quot;))</code>
+    <preformat>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.3.0     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</preformat>
+    </sec>
+  </sec>
+  <sec id="set-lab-drive-path-nb-12">
+    <title>Set Lab Drive Path</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">#petersenLabPath &lt;- setLabPath()</code>
+    </sec>
+  </sec>
+  <sec id="import-font-for-figures-nb-12">
+    <title>Import Font for Figures</title>
+    <p>To use the fonts, download and install the fonts located
+    here<xref ref-type="fn" rid="fn1-nb-12">1</xref>:
+    <ext-link ext-link-type="uri" xlink:href="https://drive.google.com/drive/u/0/folders/1fqlrnEe7NFnWZoIrsHmr8ulDS4nhs-H3">https://drive.google.com/drive/u/0/folders/1fqlrnEe7NFnWZoIrsHmr8ulDS4nhs-H3</ext-link>.
+    Make sure to install the font for all users (not just a
+    user-specific installation, or R may not detect the font). To
+    install for all users, right click the font, select “Show more
+    options”, then “Install for all users”.</p>
+    <sec specific-use="notebook-content">
+    <code language="r script">#Add Gotham Fonts
+font_add(
+  family = &quot;Gotham&quot;,
+  regular = &quot;Gotham-Book.otf&quot;,
+  bold = &quot;Gotham-Bold.otf&quot;,
+  italic = &quot;Gotham-BookItalic.otf&quot;,
+  bolditalic = &quot;Gotham-BoldItalic.otf&quot;)</code>
+    <preformat>Error in `check_font_path()`:
+! font file not found for 'regular' type</preformat>
+    <code language="r script">showtext_auto()</code>
+    </sec>
+  </sec>
+  <sec id="theme-for-figures-nb-12">
+    <title>Theme for Figures</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">publication_theme &lt;- theme_classic(base_size = 16) + 
+  theme(text = element_text(family = &quot;Gotham&quot;))
+
+publication_theme_bw &lt;- theme_bw(base_size = 16) + 
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    text = element_text(family = &quot;Gotham&quot;))
+
+presentation_theme &lt;- theme_classic(base_size = 30) + 
+  theme(text = element_text(family = &quot;Gotham&quot;))
+
+presentation_theme_bw &lt;- theme_bw(base_size = 30) + 
+  theme(
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    text = element_text(family = &quot;Gotham&quot;))</code>
+    </sec>
+  </sec>
+  <sec id="load-data-nb-12">
+    <title>Load Data</title>
+  </sec>
+</sec>
+<sec id="specify-variables-nb-12">
+  <title>Specify Variables</title>
+</sec>
+<sec id="screening-nb-12">
+  <title>Screening</title>
+  <sec id="contacted-to-screen-nb-12">
+    <title>Contacted to Screen</title>
+  </sec>
+  <sec id="refused-screen-nb-12">
+    <title>Refused Screen</title>
+    <sec id="reasons-people-refused-the-screen-nb-12">
+      <title>Reasons People Refused the Screen</title>
+    </sec>
+  </sec>
+  <sec id="eligible-nb-12">
+    <title>Eligible</title>
+    <sec id="reasons-for-ineligibility-nb-12">
+      <title>Reasons for Ineligibility</title>
+    </sec>
+  </sec>
+  <sec id="interested-among-those-who-were-eligible-nb-12">
+    <title>Interested (Among Those Who were Eligible)</title>
+    <sec id="reasons-eligible-people-chose-not-to-participate-nb-12">
+      <title>Reasons Eligible People Chose Not to Participate</title>
+    </sec>
+  </sec>
+  <sec id="contacted-to-enroll-among-those-who-were-eligible-and-interested-nb-12">
+    <title>Contacted to Enroll (Among Those Who Were Eligible and
+    Interested)</title>
+    <sec id="reasons-eligible-and-interested-people-were-not-contacted-nb-12">
+      <title>Reasons Eligible and Interested People Were Not
+      Contacted</title>
+    </sec>
+  </sec>
+  <sec id="enrolled-among-those-who-were-eligible-interested-and-contacted-nb-12">
+    <title>Enrolled (Among Those Who Were Eligible, Interested, and
+    Contacted)</title>
+    <sec id="reasons-eligible-and-interested-people-were-not-enrolled-nb-12">
+      <title>Reasons Eligible and Interested People Were Not
+      Enrolled</title>
+    </sec>
+  </sec>
+  <sec id="consented-among-those-who-were-eligible-nb-12">
+    <title>Consented (Among Those Who Were Eligible)</title>
+    <sec id="reasons-enrolled-people-were-not-consented-nb-12">
+      <title>Reasons Enrolled People Were Not Consented</title>
+    </sec>
+  </sec>
+  <sec id="recruitment-source-nb-12">
+    <title>Recruitment Source</title>
+    <sec id="among-all-of-those-screened-nb-12">
+      <title>Among All of Those Screened</title>
+    </sec>
+    <sec id="among-those-who-consented-nb-12">
+      <title>Among Those Who Consented</title>
+    </sec>
+  </sec>
+  <sec id="tests-of-systematic-differences-between-contacted-but-not-consented-and-consented-nb-12">
+    <title>Tests of Systematic Differences Between Contacted (But Not
+    Consented) and Consented</title>
+  </sec>
+</sec>
+<sec id="describe-the-sample-nb-12">
+  <title>Describe the Sample</title>
+  <sec id="sample-composition-nb-12">
+    <title>Sample Composition</title>
+    <sec id="sex-of-the-participant-nb-12">
+      <title>Sex of the Participant</title>
+    </sec>
+    <sec id="raceethnicity-of-the-participant-nb-12">
+      <title>Race/Ethnicity of the Participant</title>
+    </sec>
+  </sec>
+  <sec id="socioeconomic-status-nb-12">
+    <title>Socioeconomic Status</title>
+    <sec id="marital-status-nb-12">
+      <title>Marital Status</title>
+    </sec>
+    <sec id="occupational-prestige-nb-12">
+      <title>Occupational Prestige</title>
+    </sec>
+    <sec id="educational-attainment-nb-12">
+      <title>Educational Attainment</title>
+    </sec>
+  </sec>
+</sec>
+<sec id="duration-of-procedures-nb-12">
+  <title>Duration of Procedures</title>
+</sec>
+<sec id="missingness-nb-12">
+  <title>Missingness</title>
+  <sec id="extent-of-missingness-nb-12">
+    <title>Extent of Missingness</title>
+    <sec id="predictors-nb-12">
+      <title>Predictors</title>
+    </sec>
+    <sec id="outcome-nb-12">
+      <title>Outcome</title>
+    </sec>
+  </sec>
+  <sec id="reasons-for-missingness-nb-12">
+    <title>Reasons for Missingness</title>
+    <sec id="predictors-1-nb-12">
+      <title>Predictors</title>
+    </sec>
+    <sec id="outcome-1-nb-12">
+      <title>Outcome</title>
+    </sec>
+  </sec>
+  <sec id="tests-of-systematic-missingness-nb-12">
+    <title>Tests of Systematic Missingness</title>
+    <sec id="mcar-test-nb-12">
+      <title>MCAR Test</title>
+    </sec>
+    <sec id="systematic-missingness-of-predictors-nb-12">
+      <title>Systematic Missingness of Predictors</title>
+    </sec>
+    <sec id="systematic-missingness-of-outcome-nb-12">
+      <title>Systematic Missingness of Outcome</title>
+    </sec>
+  </sec>
+</sec>
+<sec id="descriptive-statistics-nb-12">
+  <title>Descriptive Statistics</title>
+  <sec id="sample-size-nb-12">
+    <title>Sample Size</title>
+  </sec>
+  <sec id="values-nb-12">
+    <title>Values</title>
+  </sec>
+  <sec id="frequencies-nb-12">
+    <title>Frequencies</title>
+  </sec>
+  <sec id="histograms-nb-12">
+    <title>Histograms</title>
+  </sec>
+</sec>
+<sec id="correlations-nb-12">
+  <title>Correlations</title>
+  <sec id="bivariate-correlations-nb-12">
+    <title>Bivariate Correlations</title>
+  </sec>
+  <sec id="correlation-matrices-nb-12">
+    <title>Correlation Matrices</title>
+  </sec>
+  <sec id="correlograms-nb-12">
+    <title>Correlograms</title>
+  </sec>
+  <sec id="scatterplots-nb-12">
+    <title>Scatterplots</title>
+  </sec>
+  <sec id="scatterplot-matrix-nb-12">
+    <title>Scatterplot Matrix</title>
+  </sec>
+</sec>
+<sec id="reliability-nb-12">
+  <title>Reliability</title>
+  <sec id="internal-consistency-nb-12">
+    <title>Internal Consistency</title>
+  </sec>
+  <sec id="inter-rater-reliability-nb-12">
+    <title>Inter-Rater Reliability</title>
+  </sec>
+  <sec id="cross-time-stability-correlations-nb-12">
+    <title>Cross-Time Stability Correlations</title>
+  </sec>
+</sec>
+<sec id="analyses-nb-12">
+  <title>Analyses</title>
+</sec>
+<sec id="session-info-nb-12">
+  <title>Session Info</title>
+  <sec specific-use="notebook-content">
+  <code language="r script">sessionInfo()</code>
+  <preformat>R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] showtext_0.9-8    showtextdb_3.0    sysfonts_0.8.9    lubridate_1.9.5  
+ [5] forcats_1.0.1     stringr_1.6.0     dplyr_1.2.1       purrr_1.3.0      
+ [9] readr_2.2.0       tidyr_1.3.2       tibble_3.3.1      ggplot2_4.0.5    
+[13] tidyverse_2.0.0   petersenlab_1.2.4
+
+loaded via a namespace (and not attached):
+ [1] tidyselect_1.2.1    psych_2.6.9         viridisLite_0.4.3  
+ [4] farver_2.1.2        S7_1.0.1            fastmap_1.2.0      
+ [7] digest_0.6.39       rpart_4.1.27        timechange_0.4.0   
+[10] lifecycle_1.0.5     cluster_2.1.8.3     magrittr_2.0.5     
+[13] compiler_4.6.2      rlang_1.3.0         Hmisc_5.3-2        
+[16] tools_4.6.2         yaml_2.3.12         data.table_1.18.6.1
+[19] knitr_1.52          htmlwidgets_1.6.4   mnormt_2.1.2       
+[22] plyr_1.8.9          RColorBrewer_1.1-3  foreign_0.8-92     
+[25] withr_3.0.3         nnet_7.3-21         grid_4.6.2         
+[28] stats4_4.6.2        lavaan_0.7-4        xtable_1.8-8       
+[31] colorspace_2.1-4    scales_1.4.0        MASS_7.3-66        
+[34] cli_3.6.6           mvtnorm_1.5-0       rmarkdown_2.32     
+[37] reformulas_0.4.4    generics_0.1.4      otel_0.3.0         
+[40] rstudioapi_0.19.0   reshape2_1.4.5      tzdb_0.5.0         
+[43] minqa_1.2.8         DBI_1.4.0           splines_4.6.2      
+[46] parallel_4.6.2      base64enc_0.1-6     mitools_2.7        
+[49] vctrs_0.7.4         boot_1.3-32         Matrix_1.7-6       
+[52] jsonlite_2.0.0      hms_1.1.4           Formula_1.2-6      
+[55] htmlTable_2.5.0     glue_1.8.1          nloptr_2.2.1       
+[58] stringi_1.8.9       gtable_0.3.6        quadprog_1.5-8     
+[61] lme4_2.1-0          pillar_1.11.1       htmltools_0.5.9    
+[64] R6_2.6.1            Rdpack_2.6.6        mix_1.0-13         
+[67] evaluate_1.0.5      pbivnorm_0.6.0      lattice_0.23-1     
+[70] rbibutils_2.4.1     backports_1.5.1     Rcpp_1.1.2         
+[73] gridExtra_2.3.1     nlme_3.1-171        checkmate_2.3.4    
+[76] xfun_0.63           pkgconfig_2.0.3    </preformat>
+  </sec>
+  <sec id="rstudio-version-nb-12">
+    <title>Rstudio Version</title>
+    <sec specific-use="notebook-content">
+    <code language="r script">rstudioapi::versionInfo()</code>
+    <preformat>Error:
+! RStudio not running</preformat>
+    </sec>
+  </sec>
+</sec>
+</body>
+
+
+
+<back>
+<fn-group>
+  <fn id="fn1-nb-12">
+    <label>1</label><p>You may need to ask Dr. Petersen to get access to
+    this file.</p>
+  </fn>
+</fn-group>
+</back>
+
+
+</sub-article>
 
 </article>
